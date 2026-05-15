@@ -1,0 +1,91 @@
+<div class="notif-page">
+
+  <!-- ── Header ── -->
+  <div class="header-row">
+    <div class="header-left">
+      <h1>
+        🔔 Notifications
+        @if (unreadCount() > 0) {
+          <span class="unread-badge">{{ unreadCount() }} unread</span>
+        }
+      </h1>
+      <p class="header-sub">{{ sorted().length }} total</p>
+    </div>
+    <div class="header-actions">
+      @if (unreadCount() > 0) {
+        <button class="mark-all-btn" (click)="markAllRead()">✅ Mark All Read</button>
+      }
+    </div>
+  </div>
+
+  <!-- ── Loading ── -->
+  @if (loading()) {
+    <div class="empty-state">
+      <div class="spin"></div>
+      <p>Loading notifications…</p>
+    </div>
+  } @else if (sorted().length === 0) {
+    <!-- ── Empty ── -->
+    <div class="empty-state">
+      <div class="empty-icon">🔔</div>
+      <p>No notifications yet. Create an order to see one appear here!</p>
+    </div>
+  } @else {
+    <!-- ── List ── -->
+    <div class="notif-list">
+      @for (n of sorted(); track n.notificationId) {
+        <div class="notif-card" [class.unread]="n.status === 'Unread'">
+
+          <!-- icon -->
+          <div class="notif-icon">{{ catIcon(n.category) }}</div>
+
+          <!-- body -->
+          <div class="notif-body">
+            <div class="notif-msg">{{ n.message }}</div>
+            <div class="notif-meta">
+              <span [class]="catClass(n.category)">{{ n.category ?? 'General' }}</span>
+              <span class="meta-pill">🛒 Order <strong>#{{ n.orderId }}</strong></span>
+              <span class="meta-pill">👤 Customer <strong>#{{ n.userId }}</strong></span>
+              <span class="meta-pill">🕐 {{ n.createdDate | date:'dd MMM yyyy, HH:mm' }}</span>
+            </div>
+          </div>
+
+          <!-- actions -->
+          <div class="notif-actions">
+            <span class="notif-time">{{ n.createdDate | date:'HH:mm' }}</span>
+            @if (n.status === 'Unread') {
+              <button class="mark-btn"
+                      (click)="markRead(n)"
+                      [disabled]="marking() === n.notificationId">
+                {{ marking() === n.notificationId ? '…' : '✓ Mark Read' }}
+              </button>
+            } @else {
+              <span class="status-read">✓ Read</span>
+            }
+            <button class="del-btn" (click)="del.set(n)">Delete</button>
+          </div>
+
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ── Delete Modal ── -->
+  @if (del()) {
+    <div class="mb" (click)="del.set(null)">
+      <div class="md" (click)="$event.stopPropagation()">
+        <div style="font-size:2rem;margin-bottom:10px">🗑️</div>
+        <h3>Delete Notification #{{ del()!.notificationId }}?</h3>
+        <p class="dim" style="margin:6px 0 20px;font-size:.85rem">This cannot be undone.</p>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="mc" (click)="del.set(null)">Cancel</button>
+          <button class="mcd" (click)="execDel()" [disabled]="ding()">
+            {{ ding() ? 'Deleting…' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>
+

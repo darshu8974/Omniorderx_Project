@@ -1,0 +1,19 @@
+<div class="page" style="max-width:700px">
+    <div class="ph"><div><h1 class="pt">New CSA Ticket</h1><p class="ps">Create a support ticket</p></div><a routerLink="/csa-tickets" class="bg">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="sc"><div class="st">🎫 Ticket Details</div><div class="fg">
+        <div class="fi"><label>Order ID <span class="rq">*</span></label><input class="ctrl" formControlName="orderId" type="number"/>
+          @if(f['orderId'].invalid&&f['orderId'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Issue Type <span class="rq">*</span></label>
+          <select class="ctrl" formControlName="issueType"><option value="">Select</option><option>Missing Item</option><option>Damaged</option><option>Wrong Item</option><option>Late Delivery</option><option>Refund Issue</option><option>Other</option></select>
+          @if(f['issueType'].invalid&&f['issueType'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Status</label>
+          <select class="ctrl" formControlName="status"><option>Open</option><option>InProgress</option><option>Closed</option></select></div>
+        <div class="fi" style="grid-column:1/-1"><label>Notes</label>
+          <textarea class="ctrl" formControlName="notes" rows="3" placeholder="Describe the issue…"></textarea></div>
+      </div></div>
+      <div class="fa"><a routerLink="/csa-tickets" class="bcl">Cancel</a>
+        <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{🎫 Create Ticket}</button>
+      </div>
+    </form>
+  </div>

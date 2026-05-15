@@ -1,0 +1,83 @@
+<div class="shell">
+
+
+  <aside class="sidebar" [class.collapsed]="collapsed()">
+
+
+    <div class="sidebar-brand">
+      <div class="brand-mark">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" stroke="url(#sg)" stroke-width="2.5" />
+          <path d="M13 20l5 5 9-10" stroke="url(#sg)" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#818cf8" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-text" *ngIf="!collapsed()">OmniOrderX</span>
+    </div>
+
+
+    <nav class="sidebar-nav">
+      @for (group of navGroups; track group.title) {
+      <div class="nav-group">
+        <div class="nav-group-title" *ngIf="!collapsed()">{{ group.title }}</div>
+        @for (item of group.items; track item.path) {
+        <a class="nav-link" [routerLink]="item.path" routerLinkActive="active" [title]="item.label">
+          <span class="nav-link-icon">{{ item.icon }}</span>
+          <span class="nav-link-label" *ngIf="!collapsed()">{{ item.label }}</span>
+        </a>
+        }
+      </div>
+      }
+    </nav>
+
+
+    <button class="collapse-btn" (click)="collapsed.set(!collapsed())" [title]="collapsed() ? 'Expand' : 'Collapse'">
+      {{ collapsed() ? '▸' : '◂' }}
+    </button>
+  </aside>
+
+
+  <div class="main-panel" [class.expanded]="collapsed()">
+
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 class="topbar-title" routerLink="/dashboard" style="cursor: pointer;">OmniOrderX</h2>
+        <span class="topbar-divider"></span>
+        <span class="topbar-subtitle">Order Management System</span>
+      </div>
+
+      <div class="topbar-right">
+
+        <a routerLink="/notifications" class="topbar-icon-btn" title="Notifications">
+          <span>🔔</span>
+        </a>
+
+        <div class="user-chip">
+          <div class="user-avatar">{{ userInitial }}</div>
+          <div class="user-info" *ngIf="username">
+            <span class="user-name">{{ username }}</span>
+            <span class="user-role">{{ userRole }}</span>
+          </div>
+        </div>
+
+
+        <button class="logout-btn" (click)="logout()" title="Sign out">
+          <span class="logout-icon">⏻</span>
+          <span class="logout-text">Logout</span>
+        </button>
+      </div>
+    </header>
+
+
+    <main class="content-area">
+      <router-outlet />
+    </main>
+  </div>
+</div>

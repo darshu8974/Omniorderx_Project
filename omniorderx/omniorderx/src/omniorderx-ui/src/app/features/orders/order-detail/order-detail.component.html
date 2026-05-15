@@ -1,0 +1,243 @@
+<div class="page">
+
+      @if (loading()) {
+        <div class="center-spin"><div class="spinner"></div></div>
+      } @else if (!order()) {
+        <div class="not-found">
+          <span class="nf-icon">📦</span>
+          <h2>Order not found</h2>
+          <a routerLink="/orders" class="back-link">← Back to Orders</a>
+        </div>
+      } @else {
+
+        
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Order <span class="id-badge">#{{ order()!.orderId }}</span></h1>
+            <p class="page-sub">Created {{ order()!.orderDate | date:'dd MMM yyyy, HH:mm' }}</p>
+          </div>
+          <div class="header-actions">
+            <a routerLink="/orders" class="btn-ghost">← Back</a>
+            <a [routerLink]="['/orders', order()!.orderId, 'edit']" class="btn-edit">✏️ Edit</a>
+          </div>
+        </div>
+
+        
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="sc-label">Customer ID</div>
+            <div class="sc-value">{{ order()!.customerId }}</div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-label">Channel</div>
+            <div class="sc-value">
+              <span class="chip chip-indigo">{{ order()!.channel }}</span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-label">Fulfillment Type</div>
+            <div class="sc-value">{{ order()!.fulfillmentType }}</div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-label">Order Status</div>
+            <div class="sc-value">
+              <span class="status-pill" [attr.data-s]="order()!.status?.toLowerCase()">{{ order()!.status }}</span>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="sc-label">Payment Status</div>
+            <div class="sc-value">
+              <span class="status-pill" [attr.data-s]="order()!.paymentStatus?.toLowerCase()">{{ order()!.paymentStatus }}</span>
+            </div>
+          </div>
+          <div class="summary-card total-card">
+            <div class="sc-label">Total Amount</div>
+            <div class="sc-value total-value">₹{{ totalAmount() | number:'1.2-2' }}</div>
+
+          </div>
+        </div>
+
+        
+        <div class="tab-bar">
+          @for (t of tabs; track t.key) {
+            <button class="tab-btn" [class.active]="activeTab() === t.key" (click)="switchTab(t.key)">
+              <span>{{ t.icon }}</span> {{ t.label }}
+              @if (t.count !== null) {
+                <span class="tab-count">{{ t.count }}</span>
+              }
+            </button>
+          }
+        </div>
+
+        
+        <div class="tab-content">
+
+          
+          @if (activeTab() === 'lines') {
+            <div class="table-card">
+              @if (lines().length === 0) {
+                <div class="empty-state"><span>📋</span><p>No order lines found.</p></div>
+              } @else {
+                <table>
+                  <thead><tr><th>Line ID</th><th>SKU</th><th>Qty</th><th>Unit Price</th><th>Line Amount</th><th>Status</th></tr></thead>
+                  <tbody>
+                    @for (l of lines(); track l.lineId) {
+                      <tr>
+                        <td class="dim">#{{ l.lineId }}</td>
+                        <td class="mono">{{ l.sku }}</td>
+                        <td>{{ l.quantity }}</td>
+                        <td class="mono">₹{{ l.unitPrice | number:'1.2-2' }}</td>
+                        <td class="mono bold">₹{{ l.lineAmount | number:'1.2-2' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="l.status?.toLowerCase()">{{ l.status }}</span></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'addresses') {
+            <div class="address-grid">
+              @if (addresses().length === 0) {
+                <div class="empty-state"><span>📍</span><p>No addresses found.</p></div>
+              }
+              @for (a of addresses(); track a.addressId) {
+                <div class="address-card">
+                  <div class="addr-header">
+                    <span class="addr-type-badge">{{ a.type }}</span>
+                    <span class="dim" style="font-size:0.75rem">ID: {{ a.addressId }}</span>
+                  </div>
+                  <pre class="addr-json">{{ formatJson(a.addressJson) }}</pre>
+                </div>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'payments') {
+            <div class="table-card">
+              @if (tabLoading()) { <div class="center-spin-sm"><div class="spinner"></div></div> }
+              @else if (payments().length === 0) { <div class="empty-state"><span>💳</span><p>No payments for this order.</p></div> }
+              @else {
+                <table>
+                  <thead><tr><th>Payment ID</th><th>Amount</th><th>Mode</th><th>Auth Code</th><th>Status</th></tr></thead>
+                  <tbody>
+                    @for (p of payments(); track p.paymentRefId) {
+                      <tr>
+                        <td class="dim">#{{ p.paymentRefId }}</td>
+                        <td class="mono bold">₹{{ p.amount | number:'1.2-2' }}</td>
+                        <td>{{ p.mode }}</td>
+                        <td class="mono dim">{{ p.authCode ?? '—' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="p.status?.toLowerCase()">{{ p.status }}</span></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'shipments') {
+            <div class="table-card">
+              @if (tabLoading()) { <div class="center-spin-sm"><div class="spinner"></div></div> }
+              @else if (shipments().length === 0) { <div class="empty-state"><span>🚚</span><p>No shipments for this order.</p></div> }
+              @else {
+                <table>
+                  <thead><tr><th>Shipment ID</th><th>Carrier</th><th>Tracking #</th><th>Shipped</th><th>Delivered</th><th>Status</th><th></th></tr></thead>
+                  <tbody>
+                    @for (s of shipments(); track s.shipmentId) {
+                      <tr>
+                        <td class="dim">#{{ s.shipmentId }}</td>
+                        <td>{{ s.carrier }}</td>
+                        <td class="mono">{{ s.trackingNumber }}</td>
+                        <td class="dim">{{ s.shippedDate | date:'dd MMM' }}</td>
+                        <td class="dim">{{ s.deliveredDate ? (s.deliveredDate | date:'dd MMM') : '—' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="s.status?.toLowerCase()">{{ s.status }}</span></td>
+                        <td><a [routerLink]="['/shipments', s.shipmentId]" class="action-link">Track →</a></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'cancellations') {
+            <div class="table-card">
+              @if (tabLoading()) { <div class="center-spin-sm"><div class="spinner"></div></div> }
+              @else if (cancellations().length === 0) { <div class="empty-state"><span>✕</span><p>No cancellations for this order.</p></div> }
+              @else {
+                <table>
+                  <thead><tr><th>Cancellation ID</th><th>Line ID</th><th>Reason</th><th>Date</th><th>Status</th></tr></thead>
+                  <tbody>
+                    @for (c of cancellations(); track c.cancellationId) {
+                      <tr>
+                        <td class="dim">#{{ c.cancellationId }}</td>
+                        <td>{{ c.lineId ?? '—' }}</td>
+                        <td>{{ c.reason }}</td>
+                        <td class="dim">{{ c.cancelDate | date:'dd MMM yyyy' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="c.status?.toLowerCase()">{{ c.status }}</span></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'returns') {
+            <div class="table-card">
+              @if (tabLoading()) { <div class="center-spin-sm"><div class="spinner"></div></div> }
+              @else if (returns().length === 0) { <div class="empty-state"><span>↩️</span><p>No returns for this order.</p></div> }
+              @else {
+                <table>
+                  <thead><tr><th>Return ID</th><th>Line ID</th><th>Reason</th><th>Requested</th><th>Status</th></tr></thead>
+                  <tbody>
+                    @for (r of returns(); track r.returnId) {
+                      <tr>
+                        <td class="dim">#{{ r.returnId }}</td>
+                        <td>{{ r.lineId }}</td>
+                        <td>{{ r.reason }}</td>
+                        <td class="dim">{{ r.requestedDate | date:'dd MMM yyyy' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="r.status?.toLowerCase()">{{ r.status }}</span></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+          
+          @if (activeTab() === 'tickets') {
+            <div class="table-card">
+              @if (tabLoading()) { <div class="center-spin-sm"><div class="spinner"></div></div> }
+              @else if (tickets().length === 0) { <div class="empty-state"><span>🎫</span><p>No CSA tickets for this order.</p></div> }
+              @else {
+                <table>
+                  <thead><tr><th>Ticket ID</th><th>Issue Type</th><th>Notes</th><th>Created</th><th>Status</th><th></th></tr></thead>
+                  <tbody>
+                    @for (t of tickets(); track t.ticketId) {
+                      <tr>
+                        <td class="dim">#{{ t.ticketId }}</td>
+                        <td>{{ t.issueType }}</td>
+                        <td class="dim">{{ t.notes ?? '—' }}</td>
+                        <td class="dim">{{ t.createdDate | date:'dd MMM yyyy' }}</td>
+                        <td><span class="status-pill" [attr.data-s]="t.status?.toLowerCase()">{{ t.status }}</span></td>
+                        <td><a [routerLink]="['/csa-tickets', t.ticketId]" class="action-link">View →</a></td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              }
+            </div>
+          }
+
+        </div>
+      }
+    </div>

@@ -1,0 +1,26 @@
+<app-page-header title="Shipments" subtitle="All carrier shipments">
+      <select class="form-control" style="width:160px" [(ngModel)]="statusFilter" (ngModelChange)="onFilter()">
+        <option value="">All Statuses</option>
+        <option>Shipped</option><option>InTransit</option><option>Delivered</option><option>Failed</option>
+      </select>
+    </app-page-header>
+    <div class="card">
+      @if (items().length === 0) { <app-empty-state icon="🚚" title="No shipments" /> }
+      @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Order</th><th>Carrier</th><th>Tracking #</th><th>Shipped</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              @for (s of items(); track s.shipmentId) {
+                <tr>
+                  <td>{{ s.shipmentId }}</td><td>{{ s.orderId }}</td><td>{{ s.carrier }}</td>
+                  <td class="font-mono">{{ s.trackingNumber }}</td><td>{{ s.shippedDate | date }}</td>
+                  <td><app-status-badge [status]="s.status ?? ''" /></td>
+                  <td><a [routerLink]="['/shipments', s.shipmentId]" class="btn btn-outline btn-sm">Track</a></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

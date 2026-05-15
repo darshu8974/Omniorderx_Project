@@ -1,0 +1,20 @@
+<app-page-header title="Cancellations" subtitle="Order and line cancellations" />
+    <div class="card">
+      @if (items().length === 0) { <app-empty-state icon="✕" title="No cancellations" /> }
+      @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Order</th><th>Line</th><th>Reason</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              @for (c of items(); track c.cancellationId) {
+                <tr>
+                  <td>{{ c.cancellationId }}</td><td>{{ c.orderId }}</td><td>{{ c.lineId }}</td>
+                  <td>{{ c.reason }}</td><td>{{ c.cancelDate | date }}</td>
+                  <td><app-status-badge [status]="c.status ?? ''" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

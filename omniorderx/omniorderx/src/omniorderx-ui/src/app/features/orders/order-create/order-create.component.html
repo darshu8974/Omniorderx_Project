@@ -1,0 +1,168 @@
+<div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">New Order</h1>
+          <p class="page-sub">Capture a new customer order</p>
+        </div>
+        <a routerLink="/orders" class="btn-ghost">← Back to Orders</a>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" autocomplete="off">
+
+        
+        <div class="section-card">
+          <div class="section-title">
+            <span class="section-icon">📦</span> Order Header
+          </div>
+          <div class="form-grid-3">
+            <div class="field">
+              <label>Customer ID <span class="req">*</span></label>
+              <input class="ctrl" formControlName="customerId" type="number" placeholder="e.g. 1001" />
+              @if (f['customerId'].invalid && f['customerId'].touched) {
+                <span class="err">Customer ID is required</span>
+              }
+            </div>
+            <div class="field">
+              <label>Channel <span class="req">*</span></label>
+              <select class="ctrl" formControlName="channel">
+                <option value="">Select channel</option>
+                <option>Web</option><option>App</option><option>Store</option><option>Marketplace</option>
+              </select>
+              @if (f['channel'].invalid && f['channel'].touched) {
+                <span class="err">Channel is required</span>
+              }
+            </div>
+            <div class="field">
+              <label>Fulfillment Type <span class="req">*</span></label>
+              <select class="ctrl" formControlName="fulfillmentType">
+                <option value="">Select type</option>
+                <option>Ship</option><option>HomeDelivery</option><option>StorePickup</option>
+              </select>
+              @if (f['fulfillmentType'].invalid && f['fulfillmentType'].touched) {
+                <span class="err">Fulfillment type is required</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="section-card">
+          <div class="section-header-row">
+            <div class="section-title">
+              <span class="section-icon">📋</span> Order Lines
+              <span class="count-badge">{{ linesArray.length }}</span>
+            </div>
+            <button type="button" class="btn-add" (click)="addLine()">+ Add Line</button>
+          </div>
+
+          @if (linesArray.length === 0) {
+            <div class="empty-lines">
+              <p class="dim">No order lines yet. Click "Add Line" to begin.</p>
+            </div>
+          }
+
+          @for (line of linesArray.controls; track line; let i = $index) {
+            <div class="line-row" [formGroup]="getLineGroup(i)">
+                <div class="line-num">{{ i + 1 }}</div>
+                <div class="line-fields">
+                  <div class="field">
+                    <label>SKU <span class="req">*</span></label>
+                    <input class="ctrl" formControlName="sku" placeholder="e.g. SKU-001" />
+                    @if (getLineGroup(i).get('sku')!.invalid && getLineGroup(i).get('sku')!.touched) {
+                      <span class="err">Required</span>
+                    }
+                  </div>
+                  <div class="field">
+                    <label>Quantity <span class="req">*</span></label>
+                    <input class="ctrl" formControlName="quantity" type="number" min="1" placeholder="1" />
+                    @if (getLineGroup(i).get('quantity')!.invalid && getLineGroup(i).get('quantity')!.touched) {
+                      <span class="err">Min 1</span>
+                    }
+                  </div>
+                  <div class="field">
+                    <label>Unit Price (₹) <span class="req">*</span></label>
+                    <input class="ctrl" formControlName="unitPrice" type="number" min="0" step="0.01" placeholder="0.00" />
+                    @if (getLineGroup(i).get('unitPrice')!.invalid && getLineGroup(i).get('unitPrice')!.touched) {
+                      <span class="err">Required</span>
+                    }
+                  </div>
+                  <div class="field computed-field">
+                    <label>Line Amount</label>
+                    <div class="computed-val">
+                      ₹{{ (getLineGroup(i).get('quantity')!.value * getLineGroup(i).get('unitPrice')!.value) | number:'1.2-2' }}
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="remove-btn" (click)="removeLine(i)" title="Remove line">✕</button>
+            </div>
+          }
+
+          @if (linesArray.length > 0) {
+            <div class="lines-total">
+              <span class="dim">Estimated Total:</span>
+              <span class="total-val">₹{{ estimatedTotal() | number:'1.2-2' }}</span>
+            </div>
+          }
+        </div>
+
+        
+        <div class="section-card">
+          <div class="section-header-row">
+            <div class="section-title">
+              <span class="section-icon">📍</span> Addresses
+              <span class="count-badge">{{ addressesArray.length }}</span>
+            </div>
+            <button type="button" class="btn-add" (click)="addAddress()">+ Add Address</button>
+          </div>
+
+          @if (addressesArray.length === 0) {
+            <div class="empty-lines">
+              <p class="dim">No addresses. Click "Add Address" to add shipping/billing info.</p>
+            </div>
+          }
+
+          @for (addr of addressesArray.controls; track i; let i = $index) {
+            <div class="addr-row" [formGroup]="getAddrGroup(i)">
+                <div class="addr-fields">
+                  <div class="field">
+                    <label>Address Type <span class="req">*</span></label>
+                    <select class="ctrl" formControlName="type">
+                      <option value="">Select type</option>
+                      <option>Shipping</option><option>Billing</option><option>Return</option>
+                    </select>
+                  </div>
+                  <div class="field addr-json-field">
+                    <label>Address <span class="req">*</span></label>
+                    <textarea class="ctrl mono-ctrl" formControlName="addressJson" rows="4"
+                      placeholder='"street":"123 Main St","city":"Mumbai","zip":"400001","country":"IN"'></textarea>
+                    @if (getAddrGroup(i).get('addressJson')!.invalid && getAddrGroup(i).get('addressJson')!.touched) {
+                      <span class="err">Required</span>
+                    }
+                  </div>
+                </div>
+                <button type="button" class="remove-btn" (click)="removeAddress(i)">✕</button>
+            </div>
+          }
+        </div>
+
+        
+        <div class="form-actions">
+          <a routerLink="/orders" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit" [disabled]="saving()">
+            @if (saving()) { <span class="btn-spinner"></span> Saving… }
+            @else           { 📦 Create Order }
+          </button>
+        </div>
+      </form>
+
+      @if (createdOrderId() !== null) {
+        <div class="success-modal-backdrop" (click)="closeSuccessModal()">
+          <div class="success-modal" (click)="$event.stopPropagation()">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">New Order Created!</h2>
+            <p class="success-msg">Order #{{ createdOrderId() }} has been created successfully.</p>
+            <button type="button" class="btn-submit" (click)="closeSuccessModal()">OK</button>
+          </div>
+        </div>
+      }
+    </div>

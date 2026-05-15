@@ -1,0 +1,57 @@
+<app-page-header title="Returns &amp; Refunds" subtitle="Customer return requests and refund records" />
+
+    <div class="tab-toggle" style="margin-bottom:20px;max-width:260px">
+      <button class="tab-btn" [class.active]="tab() === 'returns'"  (click)="tab.set('returns')">Returns</button>
+      <button class="tab-btn" [class.active]="tab() === 'refunds'" (click)="tab.set('refunds')">Refunds</button>
+    </div>
+
+    @if (tab() === 'returns') {
+      <div class="card">
+        @if (returns().length === 0) {
+          <app-empty-state icon="↩️" title="No returns" />
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Order</th><th>Line</th><th>Reason</th><th>Requested</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                @for (r of returns(); track r.returnId) {
+                  <tr>
+                    <td>{{ r.returnId }}</td><td>{{ r.orderId }}</td><td>{{ r.lineId }}</td>
+                    <td>{{ r.reason }}</td><td>{{ r.requestedDate | date }}</td>
+                    <td><app-status-badge [status]="r.status ?? ''" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (tab() === 'refunds') {
+      <div class="card">
+        @if (refunds().length === 0) {
+          <app-empty-state icon="💰" title="No refunds" />
+        } @else {
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Return ID</th><th>Amount</th><th>Date</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                @for (r of refunds(); track r.refundId) {
+                  <tr>
+                    <td>{{ r.refundId }}</td><td>{{ r.returnId }}</td>
+                    <td class="font-mono">₹{{ r.refundAmount | number:'1.2-2' }}</td>
+                    <td>{{ r.refundDate | date }}</td>
+                    <td><app-status-badge [status]="r.status ?? ''" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }

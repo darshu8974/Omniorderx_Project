@@ -1,0 +1,45 @@
+<div class="page">
+      <div class="page-header">
+        <div><h1 class="page-title">Cancellations</h1><p class="page-sub">{{ items().length }} records</p></div>
+        <div class="header-actions"><a routerLink="/cancellations/new" class="btn-create">+ New Cancellation</a></div>
+      </div>
+      <div class="table-card">
+        @if (loading()) { <div class="state-center"><div class="spinner"></div></div> }
+        @else if (items().length === 0) { <div class="state-center"><span style="font-size:2.5rem;opacity:.3">✕</span><p class="dim">No cancellations.</p></div> }
+        @else {
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>ID</th><th>Order</th><th>Line</th><th>Reason</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody>
+                @for (c of items(); track c.cancellationId) {
+                  <tr>
+                    <td class="dim">#{{ c.cancellationId }}</td><td>{{ c.orderId }}</td><td>{{ c.lineId ?? '—' }}</td>
+                    <td>{{ c.reason }}</td><td class="dim">{{ c.cancelDate | date:'dd MMM yyyy' }}</td>
+                    <td><span class="status-pill" [attr.data-s]="c.status?.toLowerCase()">{{ c.status }}</span></td>
+                    <td>
+                      <div class="row-actions">
+                        <a [routerLink]="['/cancellations', c.cancellationId, 'edit']" class="action-btn edit">Edit</a>
+                        <button class="action-btn del" (click)="deleteTarget.set(c)">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+      @if (deleteTarget()) {
+        <div class="modal-bg" (click)="deleteTarget.set(null)">
+          <div class="modal" (click)="$event.stopPropagation()">
+            <div style="font-size:2rem;margin-bottom:10px">🗑️</div>
+            <h3>Delete Cancellation #{{ deleteTarget()!.cancellationId }}?</h3>
+            <p class="dim" style="margin:6px 0 20px;font-size:.84rem">This cannot be undone.</p>
+            <div style="display:flex;gap:10px;justify-content:center">
+              <button class="btn-cancel" (click)="deleteTarget.set(null)">Cancel</button>
+              <button class="btn-confirm-del" (click)="executeDelete()" [disabled]="deleting()">{{ deleting() ? 'Deleting…' : 'Delete' }}</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>

@@ -1,0 +1,18 @@
+<div class="page" style="max-width:760px">
+    <div class="ph"><div><h1 class="pt">Edit Shipment <span class="ib">#{{id}}</span></h1></div><a [routerLink]="['/shipments',id]" class="bg">← Back</a></div>
+    @if(loading()){<div class="cspin"><div class="spin"></div></div>}@else{
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="sc"><div class="st">📦 Shipment Details</div><div class="fg">
+          <div class="fi"><label>Order ID</label><input class="ctrl" formControlName="orderId" type="number"/></div>
+          <div class="fi"><label>Carrier</label><select class="ctrl" formControlName="carrier"><option>BlueDart</option><option>Delhivery</option><option>FedEx</option><option>DHL</option><option>DTDC</option><option>Other</option></select></div>
+          <div class="fi"><label>Tracking Number</label><input class="ctrl" formControlName="trackingNumber"/></div>
+          <div class="fi"><label>Shipped Date</label><input class="ctrl" formControlName="shippedDate" type="date"/></div>
+          <div class="fi"><label>Delivered Date</label><input class="ctrl" formControlName="deliveredDate" type="date"/></div>
+          <div class="fi"><label>Status</label><select class="ctrl" formControlName="status"><option>Shipped</option><option>InTransit</option><option>Delivered</option><option>Failed</option></select></div>
+        </div></div>
+        <div class="fa"><a [routerLink]="['/shipments',id]" class="bcl">Cancel</a>
+          <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{✓ Save}</button>
+        </div>
+      </form>
+    }
+  </div>

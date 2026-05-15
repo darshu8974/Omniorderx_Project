@@ -1,0 +1,44 @@
+<app-page-header title="Fulfillment" subtitle="Tasks and fulfillment events" />
+    <div class="tab-toggle" style="margin-bottom:20px;max-width:260px">
+      <button class="tab-btn" [class.active]="tab()==='tasks'"  (click)="tab.set('tasks')">Tasks</button>
+      <button class="tab-btn" [class.active]="tab()==='events'" (click)="tab.set('events')">Events</button>
+    </div>
+
+    @if (tab() === 'tasks') {
+      <div class="card">
+        @if (tasks().length === 0) { <app-empty-state icon="⚙️" title="No fulfillment tasks" /> }
+        @else {
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Order</th><th>Task Type</th><th>Assigned To</th><th>Status</th></tr></thead>
+              <tbody>
+                @for (t of tasks(); track t.taskId) {
+                  <tr>
+                    <td>{{ t.taskId }}</td><td>{{ t.orderId }}</td><td>{{ t.taskType }}</td>
+                    <td>{{ t.assignedTo }}</td><td><app-status-badge [status]="t.status ?? ''" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (tab() === 'events') {
+      <div class="card">
+        @if (events().length === 0) { <app-empty-state icon="⚙️" title="No fulfillment events" /> }
+        @else {
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Order</th><th>Event Type</th><th>Time</th><th>Notes</th></tr></thead>
+              <tbody>
+                @for (e of events(); track e.eventId) {
+                  <tr><td>{{ e.eventId }}</td><td>{{ e.orderId }}</td><td>{{ e.eventType }}</td><td>{{ e.eventTime | date:'short' }}</td><td>{{ e.notes }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }

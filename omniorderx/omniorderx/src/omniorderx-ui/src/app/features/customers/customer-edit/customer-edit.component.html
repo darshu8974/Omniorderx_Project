@@ -1,0 +1,45 @@
+<div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Edit Customer <span class="id-badge">#{{ customerId }}</span></h1>
+          <p class="page-sub">Update customer profile</p>
+        </div>
+        <a [routerLink]="['/customers', customerId]" class="btn-ghost">← Back</a>
+      </div>
+      @if (loading()) { <div class="center-spin"><div class="spinner"></div></div> }
+      @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="section-card">
+            <div class="section-title">👤 Customer Info</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Username <span class="req">*</span></label>
+                <input class="ctrl" formControlName="username"/>
+                @if (f['username'].invalid && f['username'].touched) { <span class="err">Required</span> }
+              </div>
+              <div class="field">
+                <label>Email <span class="req">*</span></label>
+                <input class="ctrl" formControlName="email" type="email"/>
+                @if (f['email'].invalid && f['email'].touched) { <span class="err">Valid email required</span> }
+              </div>
+              <div class="field">
+                <label>Phone</label>
+                <input class="ctrl" formControlName="phone"/>
+              </div>
+              <div class="field">
+                <label>Role</label>
+                <select class="ctrl" formControlName="role">
+                  <option>Customer</option><option>Admin</option><option>CSA</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <a [routerLink]="['/customers', customerId]" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-submit" [disabled]="saving()">
+              @if (saving()) { <span class="btn-spinner"></span> Saving… } @else { ✓ Save Changes }
+            </button>
+          </div>
+        </form>
+      }
+    </div>

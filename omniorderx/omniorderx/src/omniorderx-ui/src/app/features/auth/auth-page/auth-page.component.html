@@ -1,0 +1,163 @@
+<div class="auth-bg">
+
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="auth-card">
+
+
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" stroke="url(#g)" stroke-width="2.5" />
+          <path d="M13 20l5 5 9-10" stroke="url(#g)" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#818cf8" />
+              <stop offset="1" stop-color="#6366f1" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="brand-name">OmniOrderX</h1>
+      <p class="brand-tagline">Enterprise Order Management System</p>
+    </div>
+
+
+    <div class="tab-bar">
+      <button class="tab" [class.active]="mode() === 'login'" (click)="switchTo('login')">Sign In</button>
+      <button class="tab" [class.active]="mode() === 'register'" (click)="switchTo('register')">Create Account</button>
+      <div class="tab-indicator" [class.right]="mode() === 'register'"></div>
+    </div>
+
+
+    @if (successMsg()) {
+    <div class="alert alert-success">
+      <span class="alert-icon">✓</span>
+      {{ successMsg() }}
+    </div>
+    }
+
+
+    @if (errorMsg()) {
+    <div class="alert alert-error">
+      <span class="alert-icon">✕</span>
+      {{ errorMsg() }}
+    </div>
+    }
+
+
+    @if (mode() === 'login') {
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form" autocomplete="off">
+      <div class="field">
+        <label for="login-user">Username</label>
+        <div class="input-wrap"
+          [class.invalid]="loginForm.get('username')!.invalid && loginForm.get('username')!.touched">
+          <span class="input-icon">👤</span>
+          <input id="login-user" formControlName="username" placeholder="Enter your username" autocomplete="username" />
+        </div>
+        @if (loginForm.get('username')!.hasError('required') && loginForm.get('username')!.touched) {
+        <span class="error-hint">Username is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <div class="input-wrap"
+          [class.invalid]="loginForm.get('password')!.invalid && loginForm.get('password')!.touched">
+          <span class="input-icon">🔒</span>
+          <input id="login-pass" formControlName="password" type="password" placeholder="Enter your password"
+            autocomplete="current-password" />
+        </div>
+        @if (loginForm.get('password')!.hasError('required') && loginForm.get('password')!.touched) {
+        <span class="error-hint">Password is required</span>
+        }
+        @if (loginForm.get('password')!.hasError('minlength') && loginForm.get('password')!.touched) {
+        <span class="error-hint">Minimum 6 characters</span>
+        }
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="loginForm.invalid || loading()">
+        @if (loading()) {
+        <span class="spinner"></span> Signing in…
+        } @else {
+        Sign In
+        }
+      </button>
+    </form>
+    }
+
+
+    @if (mode() === 'register') {
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()" class="auth-form" autocomplete="off">
+      <div class="field">
+        <label for="reg-user">Username</label>
+        <div class="input-wrap"
+          [class.invalid]="registerForm.get('username')!.invalid && registerForm.get('username')!.touched">
+          <span class="input-icon">👤</span>
+          <input id="reg-user" formControlName="username" placeholder="Choose a username" autocomplete="username" />
+        </div>
+        @if (registerForm.get('username')!.hasError('required') && registerForm.get('username')!.touched) {
+        <span class="error-hint">Username is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="reg-pass">Password</label>
+        <div class="input-wrap"
+          [class.invalid]="registerForm.get('password')!.invalid && registerForm.get('password')!.touched">
+          <span class="input-icon">🔒</span>
+          <input id="reg-pass" formControlName="password" type="password" placeholder="Minimum 6 characters"
+            autocomplete="new-password" />
+        </div>
+        @if (registerForm.get('password')!.hasError('required') && registerForm.get('password')!.touched) {
+        <span class="error-hint">Password is required</span>
+        }
+        @if (registerForm.get('password')!.hasError('minlength') && registerForm.get('password')!.touched) {
+        <span class="error-hint">Password must be at least 6 characters</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="reg-role">Role</label>
+        <div class="input-wrap select-wrap"
+          [class.invalid]="registerForm.get('role')!.invalid && registerForm.get('role')!.touched">
+          <span class="input-icon">🛡️</span>
+          <select id="reg-role" formControlName="role">
+            <option value="" disabled>Select a role</option>
+            <option value="OWNER">Owner</option>
+            <option value="ADMIN">Admin</option>
+            <option value="csaAdmin">CSA Admin</option>
+          </select>
+        </div>
+        @if (registerForm.get('role')!.hasError('required') && registerForm.get('role')!.touched) {
+        <span class="error-hint">Role is required</span>
+        }
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="registerForm.invalid || loading()">
+        @if (loading()) {
+        <span class="spinner"></span> Creating account…
+        } @else {
+        Create Account
+        }
+      </button>
+    </form>
+    }
+
+
+    <div class="auth-footer">
+      @if (mode() === 'login') {
+      <span class="text-muted">Don't have an account?</span>
+      <button class="link-btn" (click)="switchTo('register')">Create one</button>
+      } @else {
+      <span class="text-muted">Already have an account?</span>
+      <button class="link-btn" (click)="switchTo('login')">Sign in</button>
+      }
+    </div>
+
+  </div>
+</div>

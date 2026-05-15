@@ -1,0 +1,17 @@
+.""'\<div class="page" style="max-width:700px">
+    <div class="ph"><div><h1 class="pt">Generate Report</h1><p class="ps">Create a new analytics report</p></div><a routerLink="/analytics" class="bg">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="sc"><div class="st">📊 Report Details</div><div class="fg">
+        <div class="fi"><label>Scope <span class="rq">*</span></label>
+          <select class="ctrl" formControlName="scope"><option value="">Select</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Quarterly</option><option>Custom</option></select>
+          @if(f['scope'].invalid&&f['scope'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Generated Date</label><input class="ctrl" formControlName="generatedDate" type="datetime-local"/></div>
+        <div class="fi" style="grid-column:1/-1"><label>Metrics (JSON) <span class="rq">*</span></label>
+          <textarea class="ctrl" formControlName="metrics" rows="4" placeholder='{"totalOrders":150,"revenue":45000,"avgOrderValue":300}'></textarea>
+          @if(f['metrics'].invalid&&f['metrics'].touched){<span class="er">Required</span>}</div>
+      </div></div>
+      <div class="fa"><a routerLink="/analytics" class="bcl">Cancel</a>
+        <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="spin"></span>}@else{📊 Generate}</button>
+      </div>
+    </form>
+  </div>

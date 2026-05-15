@@ -1,0 +1,46 @@
+<div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">New Customer</h1>
+          <p class="page-sub">Create a customer profile</p>
+        </div>
+        <a routerLink="/customers" class="btn-ghost">← Back</a>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="section-card">
+          <div class="section-title">👤 Customer Info</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Username <span class="req">*</span></label>
+              <input class="ctrl" formControlName="username" placeholder="johndoe"/>
+              @if (f['username'].invalid && f['username'].touched) { <span class="err">Username is required</span> }
+            </div>
+            <div class="field">
+              <label>Email <span class="req">*</span></label>
+              <input class="ctrl" formControlName="email" type="email" placeholder="user@example.com"/>
+              @if (f['email'].invalid && f['email'].touched) { <span class="err">Valid email required</span> }
+            </div>
+            <div class="field">
+              <label>Phone <span class="req">*</span></label>
+              <input class="ctrl" formControlName="phone" placeholder="+91 9000000000"/>
+              @if (f['phone'].hasError('required') && f['phone'].touched) { <span class="err">Phone number is required</span> }
+              @if (f['phone'].hasError('pattern') && f['phone'].touched) { <span class="err">Enter a valid 10-digit phone number (optional +country code)</span> }
+            </div>
+            <div class="field">
+              <label>Role <span class="req">*</span></label>
+              <select class="ctrl" formControlName="role">
+                <option value="">Select role</option>
+                <option>Customer</option><option>Sellers</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <a routerLink="/customers" class="btn-cancel">Cancel</a>
+          <button type="submit" class="btn-submit" [disabled]="saving()">
+            @if (saving()) { <span class="btn-spinner"></span> Saving… } @else { 👤 Create Customer }
+          </button>
+        </div>
+      </form>
+    </div>

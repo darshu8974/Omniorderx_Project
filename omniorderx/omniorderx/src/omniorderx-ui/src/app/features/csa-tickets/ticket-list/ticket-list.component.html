@@ -1,0 +1,21 @@
+<app-page-header title="CSA Tickets" subtitle="Customer service support tickets" />
+    <div class="card">
+      @if (items().length === 0) { <app-empty-state icon="🎫" title="No tickets" /> }
+      @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Order</th><th>Issue Type</th><th>Created</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              @for (t of items(); track t.ticketId) {
+                <tr>
+                  <td>{{ t.ticketId }}</td><td>{{ t.orderId }}</td><td>{{ t.issueType }}</td>
+                  <td>{{ t.createdDate | date }}</td>
+                  <td><app-status-badge [status]="t.status ?? ''" /></td>
+                  <td><a [routerLink]="['/csa-tickets', t.ticketId]" class="btn btn-outline btn-sm">View</a></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

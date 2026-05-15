@@ -1,0 +1,15 @@
+<div class="page" style="max-width:700px">
+    <div class="page-header"><div><h1 class="page-title">Edit Decision <span class="id-badge">#{{id}}</span></h1></div><a routerLink="/sourcing/decisions" class="btn-ghost">← Back</a></div>
+    @if(loading()){<div class="cspin"><div class="spinner"></div></div>}@else{
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="scard"><div class="stitle">🎯 Decision Details</div><div class="fgrid">
+          <div class="field"><label>Order ID</label><input class="ctrl" formControlName="orderId" type="number"/></div>
+          <div class="field"><label>Line ID</label><input class="ctrl" formControlName="lineId" type="number"/></div>
+          <div class="field"><label>Selected Location ID</label><input class="ctrl" formControlName="selectedLocationId" type="number"/></div>
+        </div></div>
+        <div class="fact"><a routerLink="/sourcing/decisions" class="btn-cancel-l">Cancel</a>
+          <button type="submit" class="btn-sub" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{✓ Save}</button>
+        </div>
+      </form>
+    }
+  </div>

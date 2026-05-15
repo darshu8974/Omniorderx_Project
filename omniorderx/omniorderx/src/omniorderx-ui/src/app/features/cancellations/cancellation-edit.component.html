@@ -1,0 +1,22 @@
+<div class="page">
+      <div class="page-header"><div><h1 class="page-title">Edit Cancellation <span class="id-badge">#{{ id }}</span></h1></div><a routerLink="/cancellations" class="btn-ghost">← Back</a></div>
+      @if (loading()) { <div class="center-spin"><div class="spinner"></div></div> }
+      @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="section-card">
+            <div class="section-title">✕ Cancellation Details</div>
+            <div class="form-grid">
+              <div class="field"><label>Order ID</label><input class="ctrl" formControlName="orderId" type="number"/></div>
+              <div class="field"><label>Line ID</label><input class="ctrl" formControlName="lineId" type="number"/></div>
+              <div class="field"><label>Reason</label><input class="ctrl" formControlName="reason"/></div>
+              <div class="field"><label>Cancel Date</label><input class="ctrl" formControlName="cancelDate" type="date"/></div>
+              <div class="field"><label>Status</label><select class="ctrl" formControlName="status"><option>Pending</option><option>Approved</option><option>Cancelled</option></select></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <a routerLink="/cancellations" class="btn-cancel-link">Cancel</a>
+            <button type="submit" class="btn-submit" [disabled]="saving()">@if (saving()) { <span class="btn-spinner"></span> } @else { ✓ Save }</button>
+          </div>
+        </form>
+      }
+    </div>

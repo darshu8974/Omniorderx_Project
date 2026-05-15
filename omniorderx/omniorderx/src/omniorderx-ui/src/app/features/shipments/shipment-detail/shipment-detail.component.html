@@ -1,0 +1,31 @@
+@if (shipment()) {
+      <app-page-header [title]="'Shipment #' + shipment()!.shipmentId" [subtitle]="shipment()!.carrier + ' · ' + shipment()!.trackingNumber">
+        <a routerLink="/shipments" class="btn btn-outline btn-sm">← Back</a>
+      </app-page-header>
+      <div class="grid">
+        <div class="card">
+          <dl class="dl">
+            <dt>Order ID</dt><dd>{{ shipment()!.orderId }}</dd>
+            <dt>Status</dt><dd><app-status-badge [status]="shipment()!.status ?? ''" /></dd>
+            <dt>Shipped</dt><dd>{{ shipment()!.shippedDate | date }}</dd>
+            <dt>Delivered</dt><dd>{{ shipment()!.deliveredDate ? (shipment()!.deliveredDate | date) : '—' }}</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:16px">Tracking Timeline</h3>
+          <div class="timeline">
+            @for (e of events(); track e.trackId) {
+              <div class="timeline-item">
+                <div class="dot"></div>
+                <div class="event-info">
+                  <div class="event-type">{{ e.eventType }}</div>
+                  <div class="text-muted text-sm">{{ e.location }} · {{ e.eventTime | date:'short' }}</div>
+                  <div class="text-sm" *ngIf="e.remarks">{{ e.remarks }}</div>
+                </div>
+              </div>
+            }
+            @if (events().length === 0) { <p class="text-muted text-sm">No tracking events yet.</p> }
+          </div>
+        </div>
+      </div>
+    }

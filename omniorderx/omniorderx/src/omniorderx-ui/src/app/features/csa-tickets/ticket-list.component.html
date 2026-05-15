@@ -1,0 +1,34 @@
+<div class="page">
+    <div class="ph">
+      <div><h1 class="pt">🎫 CSA Tickets</h1><p class="ps">{{filtered().length}} tickets</p></div>
+      <div class="ha">
+        
+        <a routerLink="/csa-tickets/new" class="bc">+ New Ticket</a>
+      </div>
+    </div>
+    <div class="tc">
+      @if(loading()){<div class="empty"><div class="spin"></div></div>}
+      @else if(filtered().length===0){<div class="empty"><span style="font-size:2rem;opacity:.3">🎫</span><p class="dim">No tickets.</p></div>}
+      @else{<div class="ts"><table>
+        <thead><tr><th>ID</th><th>Order</th><th>Issue Type</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>@for(t of filtered(); track t.ticketId){<tr (click)="go(t.ticketId!)">
+          <td class="dim">#{{t.ticketId}}</td><td>{{t.orderId}}</td><td>{{t.issueType}}</td>
+          <td class="dim">{{t.createdDate|date:'dd MMM yy'}}</td>
+          <td><span [class]="chip(t.status)">{{t.status??'—'}}</span></td>
+          <td><div class="ra" (click)="$event.stopPropagation()">
+            <a [routerLink]="['/csa-tickets',t.ticketId]" class="ae">View</a>
+            <button class="ad" (click)="del.set(t)">Delete</button>
+          </div></td>
+        </tr>}</tbody>
+      </table></div>}
+    </div>
+    @if(del()){<div class="mb" (click)="del.set(null)"><div class="md" (click)="$event.stopPropagation()">
+      <div style="font-size:1.8rem;margin-bottom:8px">🗑️</div>
+      <h3>Delete Ticket #{{del()!.ticketId}}?</h3>
+      <p class="dim" style="margin:5px 0 16px;font-size:.82rem">Cannot be undone.</p>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="mc" (click)="del.set(null)">Cancel</button>
+        <button class="mcd" (click)="execDel()" [disabled]="ding()">{{ding()?'Deleting…':'Delete'}}</button>
+      </div>
+    </div></div>}
+  </div>

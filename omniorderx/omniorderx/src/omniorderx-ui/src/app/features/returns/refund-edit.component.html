@@ -1,0 +1,16 @@
+<div class="page" style="max-width:680px">
+    <div class="ph"><div><h1 class="pt">Edit Refund <span class="ib">#{{id}}</span></h1></div><a routerLink="/returns/refunds" class="bg">← Back</a></div>
+    @if(loading()){<div class="cspin"><div class="spin"></div></div>}@else{
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="sc"><div class="st">💰 Refund Details</div><div class="fg">
+          <div class="fi"><label>Return ID</label><input class="ctrl" formControlName="returnId" type="number"/></div>
+          <div class="fi"><label>Amount (₹)</label><input class="ctrl" formControlName="refundAmount" type="number" step="0.01"/></div>
+          <div class="fi"><label>Refund Date</label><input class="ctrl" formControlName="refundDate" type="date"/></div>
+          <div class="fi"><label>Status</label><select class="ctrl" formControlName="status"><option>Pending</option><option>Completed</option><option>Failed</option><option>Refunded</option></select></div>
+        </div></div>
+        <div class="fa"><a routerLink="/returns/refunds" class="bcl">Cancel</a>
+          <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{✓ Save}</button>
+        </div>
+      </form>
+    }
+  </div>

@@ -1,0 +1,39 @@
+<div class="page">
+      <div class="page-header">
+        <div><h1 class="page-title">Edit Item <span class="id-badge">#{{ itemId }}</span></h1><p class="page-sub">Update inventory record</p></div>
+        <a routerLink="/inventory" class="btn-ghost">← Back</a>
+      </div>
+      @if (loading()) { <div class="center-spin"><div class="spinner"></div></div> }
+      @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="section-card">
+            <div class="section-title">📦 Item Details</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>SKU <span class="req">*</span></label>
+                <input class="ctrl" formControlName="sku"/>
+                @if (f['sku'].invalid && f['sku'].touched) { <span class="err">Required</span> }
+              </div>
+              <div class="field">
+                <label>Location ID <span class="req">*</span></label>
+                <input class="ctrl" formControlName="locationId" type="number"/>
+              </div>
+              <div class="field">
+                <label>Available Quantity <span class="req">*</span></label>
+                <input class="ctrl" formControlName="availableQty" type="number" min="0"/>
+              </div>
+              <div class="field">
+                <label>Reserved Qty</label>
+                <input class="ctrl" formControlName="reservedQty" type="number" min="0"/>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <a routerLink="/inventory" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-submit" [disabled]="saving()">
+              @if (saving()) { <span class="btn-spinner"></span> Saving… } @else { ✓ Save Changes }
+            </button>
+          </div>
+        </form>
+      }
+    </div>

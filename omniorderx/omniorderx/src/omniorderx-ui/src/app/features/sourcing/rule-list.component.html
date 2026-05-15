@@ -1,0 +1,35 @@
+<div class="page">
+    <div class="page-header">
+      <div><h1 class="page-title">Sourcing Rules</h1><p class="page-sub">{{items().length}} rules</p></div>
+      <a routerLink="/sourcing/rules/new" class="btn-create">+ New Rule</a>
+    </div>
+    <div class="table-card">
+      @if (loading()) { <div class="empty"><div class="spinner"></div></div> }
+      @else if (items().length===0) { <div class="empty"><span style="font-size:2rem;opacity:.3">📋</span><p class="dim">No rules.</p></div> }
+      @else {
+        <div class="tscroll"><table>
+          <thead><tr><th>ID</th><th>Priority</th><th>Strategy</th><th>Criteria</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>@for (r of items(); track r.ruleId) {
+            <tr><td class="dim">#{{r.ruleId}}</td><td>{{r.priority}}</td><td>{{r.strategy}}</td>
+            <td><span class="code">{{r.criteriaJson|slice:0:40}}{{r.criteriaJson.length>40?'…':''}}</span></td>
+            <td><span [class]="chipClass(r.status)">{{r.status??'—'}}</span></td>
+            <td><div class="row-act">
+              <a [routerLink]="['/sourcing/rules',r.ruleId,'edit']" class="abtn abtn-e">Edit</a>
+              <button class="abtn abtn-d" (click)="del.set(r)">Delete</button>
+            </div></td></tr>
+          }</tbody>
+        </table></div>
+      }
+    </div>
+    @if (del()) {
+      <div class="modal-bg" (click)="del.set(null)"><div class="modal" (click)="$event.stopPropagation()">
+        <div style="font-size:1.8rem;margin-bottom:10px">🗑️</div>
+        <h3>Delete Rule #{{del()!.ruleId}}?</h3>
+        <p class="dim" style="margin:6px 0 18px;font-size:.83rem">This cannot be undone.</p>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <button class="mbtn-c" (click)="del.set(null)">Cancel</button>
+          <button class="mbtn-d" (click)="execDel()" [disabled]="ding()">{{ding()?'Deleting…':'Delete'}}</button>
+        </div>
+      </div></div>
+    }
+  </div>

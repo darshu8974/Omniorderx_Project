@@ -1,0 +1,14 @@
+@if (ticket()) {
+      <app-page-header [title]="'Ticket #' + ticket()!.ticketId" [subtitle]="ticket()!.issueType">
+        <a routerLink="/csa-tickets" class="btn btn-outline btn-sm">← Back</a>
+      </app-page-header>
+      <div class="card" style="max-width:560px">
+        <dl class="dl">
+          <dt>Order ID</dt><dd>{{ ticket()!.orderId }}</dd>
+          <dt>Issue Type</dt><dd>{{ ticket()!.issueType }}</dd>
+          <dt>Status</dt><dd><app-status-badge [status]="ticket()!.status ?? ''" /></dd>
+          <dt>Created</dt><dd>{{ ticket()!.createdDate | date }}</dd>
+          <dt>Notes</dt><dd style="white-space:pre-wrap">{{ ticket()!.notes }}</dd>
+        </dl>
+      </div>
+    }

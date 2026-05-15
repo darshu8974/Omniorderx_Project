@@ -1,0 +1,28 @@
+<app-page-header title="Payments" subtitle="Payment references for all orders" />
+    <div class="card">
+      @if (items().length === 0) {
+        <app-empty-state icon="💳" title="No payment records" />
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Order</th><th>Amount</th><th>Mode</th><th>Auth Code</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of items(); track p.paymentRefId) {
+                <tr>
+                  <td>{{ p.paymentRefId }}</td>
+                  <td>{{ p.orderId }}</td>
+                  <td class="font-mono">₹{{ p.amount | number:'1.2-2' }}</td>
+                  <td>{{ p.mode }}</td>
+                  <td class="font-mono">{{ p.authCode ?? '—' }}</td>
+                  <td><app-status-badge [status]="p.status ?? ''" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

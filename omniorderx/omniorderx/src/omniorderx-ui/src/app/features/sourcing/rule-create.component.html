@@ -1,0 +1,20 @@
+<div class="page" style="max-width:760px">
+    <div class="page-header"><div><h1 class="page-title">New Sourcing Rule</h1></div><a routerLink="/sourcing/rules" class="btn-ghost">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="scard"><div class="stitle">📋 Rule Details</div><div class="fgrid">
+        <div class="field"><label>Priority <span class="req">*</span></label><input class="ctrl" formControlName="priority" type="number" min="1"/>
+          @if (f['priority'].invalid&&f['priority'].touched){<span class="err">Required</span>}</div>
+        <div class="field"><label>Strategy <span class="req">*</span></label>
+          <select class="ctrl" formControlName="strategy"><option value="">Select</option><option>NEAREST</option><option>CHEAPEST</option><option>FASTEST</option><option>CUSTOM</option></select>
+          @if (f['strategy'].invalid&&f['strategy'].touched){<span class="err">Required</span>}</div>
+        <div class="field"><label>Status</label>
+          <select class="ctrl" formControlName="status"><option>Active</option><option>Inactive</option><option>Disabled</option></select></div>
+        <div class="field" style="grid-column:1/-1"><label>Criteria JSON <span class="req">*</span></label>
+          <textarea class="ctrl" formControlName="criteriaJson" rows="3" placeholder='{"country":"IN"}'></textarea>
+          @if (f['criteriaJson'].invalid&&f['criteriaJson'].touched){<span class="err">Required</span>}</div>
+      </div></div>
+      <div class="fact"><a routerLink="/sourcing/rules" class="btn-cancel-l">Cancel</a>
+        <button type="submit" class="btn-sub" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{📋 Create Rule}</button>
+      </div>
+    </form>
+  </div>

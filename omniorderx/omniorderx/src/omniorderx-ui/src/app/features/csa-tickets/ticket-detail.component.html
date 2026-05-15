@@ -1,0 +1,29 @@
+<div class="page" style="max-width:800px">
+    <div class="ph">
+      <div><h1 class="pt">Ticket <span class="ib">#{{id}}</span></h1></div>
+      <a routerLink="/csa-tickets" class="bg">← Back</a>
+    </div>
+    @if(loading()){<div class="cspin"><div class="spin"></div></div>}
+    @else if(ticket()){
+      <div class="sc">
+        <div class="st">🎫 Ticket Info</div>
+        <div class="info-grid">
+          <div class="info-item"><span class="info-label">Order</span><span class="info-val">{{ticket()!.orderId}}</span></div>
+          <div class="info-item"><span class="info-label">Issue Type</span><span class="info-val">{{ticket()!.issueType}}</span></div>
+          <div class="info-item"><span class="info-label">Status</span><span [class]="chip(ticket()!.status)" style="width:fit-content">{{ticket()!.status}}</span></div>
+          <div class="info-item"><span class="info-label">Created</span><span class="info-val">{{ticket()!.createdDate|date:'dd MMM yyyy, HH:mm'}}</span></div>
+        </div>
+        @if(ticket()!.notes){
+          <div style="margin-top:18px">
+            <div style="font-size:.78rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">📝 Notes</div>
+            <div style="white-space:pre-wrap;font-size:.9rem;line-height:1.55;color:#1f2937;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)">{{ticket()!.notes}}</div>
+          </div>
+        }
+        <div class="status-actions">
+          <button class="status-btn open-btn" [disabled]="updating()||ticket()!.status==='Open'" (click)="setStatus('Open')">Set Open</button>
+          <button class="status-btn progress-btn" [disabled]="updating()||ticket()!.status==='InProgress'" (click)="setStatus('InProgress')">Set In Progress</button>
+          <button class="status-btn close-btn" [disabled]="updating()||ticket()!.status==='Closed'" (click)="setStatus('Closed')">Set Closed</button>
+        </div>
+      </div>
+    }
+  </div>

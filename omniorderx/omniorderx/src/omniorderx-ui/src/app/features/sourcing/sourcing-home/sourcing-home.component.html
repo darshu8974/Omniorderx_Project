@@ -1,0 +1,43 @@
+<app-page-header title="Sourcing" subtitle="Rules and fulfillment decisions" />
+    <div class="tab-toggle" style="margin-bottom:20px; max-width:300px">
+      <button class="tab-btn" [class.active]="tab() === 'rules'"     (click)="tab.set('rules')">Rules</button>
+      <button class="tab-btn" [class.active]="tab() === 'decisions'" (click)="tab.set('decisions')">Decisions</button>
+    </div>
+
+    @if (tab() === 'rules') {
+      <div class="card">
+        @if (rules().length === 0) { <app-empty-state icon="🎯" title="No sourcing rules" /> }
+        @else {
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Priority</th><th>Strategy</th><th>Status</th></tr></thead>
+              <tbody>
+                @for (r of rules(); track r.ruleId) {
+                  <tr><td>{{ r.ruleId }}</td><td>{{ r.priority }}</td><td>{{ r.strategy }}</td>
+                    <td><app-status-badge [status]="r.status ?? ''" /></td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (tab() === 'decisions') {
+      <div class="card">
+        @if (decisions().length === 0) { <app-empty-state icon="🎯" title="No decisions recorded" /> }
+        @else {
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Order ID</th><th>Line ID</th><th>Location</th><th>Date</th></tr></thead>
+              <tbody>
+                @for (d of decisions(); track d.decisionId) {
+                  <tr><td>{{ d.decisionId }}</td><td>{{ d.orderId }}</td><td>{{ d.lineId }}</td>
+                    <td>{{ d.selectedLocationId }}</td><td>{{ d.decisionDate | date }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }

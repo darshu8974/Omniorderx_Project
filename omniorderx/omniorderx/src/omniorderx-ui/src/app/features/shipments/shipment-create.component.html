@@ -1,0 +1,20 @@
+<div class="page" style="max-width:760px">
+    <div class="ph"><div><h1 class="pt">New Shipment</h1><p class="ps">Create a shipment for an order</p></div><a routerLink="/shipments" class="bg">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="sc"><div class="st">📦 Shipment Details</div><div class="fg">
+        <div class="fi"><label>Order ID <span class="rq">*</span></label><input class="ctrl" formControlName="orderId" type="number"/>
+          @if(f['orderId'].invalid&&f['orderId'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Carrier <span class="rq">*</span></label>
+          <select class="ctrl" formControlName="carrier"><option value="">Select</option><option>BlueDart</option><option>Delhivery</option><option>FedEx</option><option>DHL</option><option>DTDC</option><option>Other</option></select>
+          @if(f['carrier'].invalid&&f['carrier'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Tracking Number <span class="rq">*</span></label><input class="ctrl" formControlName="trackingNumber" placeholder="e.g. TRACK123456"/>
+          @if(f['trackingNumber'].invalid&&f['trackingNumber'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Shipped Date</label><input class="ctrl" formControlName="shippedDate" type="date"/></div>
+        <div class="fi"><label>Status</label>
+          <select class="ctrl" formControlName="status"><option>Shipped</option><option>InTransit</option><option>Delivered</option><option>Failed</option></select></div>
+      </div></div>
+      <div class="fa"><a routerLink="/shipments" class="bcl">Cancel</a>
+        <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{📦 Create Shipment}</button>
+      </div>
+    </form>
+  </div>

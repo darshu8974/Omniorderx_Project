@@ -1,0 +1,30 @@
+<app-page-header title="Reservations" subtitle="Inventory holds against orders" />
+    <div class="card">
+      @if (items().length === 0) {
+        <app-empty-state icon="🔒" title="No reservations" />
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Order ID</th><th>Line ID</th>
+                <th>SKU</th><th>Location</th><th>Qty</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of items(); track r.reservationId) {
+                <tr>
+                  <td>{{ r.reservationId }}</td>
+                  <td>{{ r.orderId }}</td>
+                  <td>{{ r.lineId }}</td>
+                  <td class="font-mono">{{ r.sku }}</td>
+                  <td>{{ r.locationId }}</td>
+                  <td>{{ r.quantity }}</td>
+                  <td><app-status-badge [status]="r.status ?? ''" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

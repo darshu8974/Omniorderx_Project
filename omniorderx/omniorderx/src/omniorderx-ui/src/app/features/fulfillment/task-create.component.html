@@ -1,0 +1,19 @@
+<div class="page" style="max-width:760px">
+    <div class="ph"><div><h1 class="pt">New Fulfillment Task</h1></div><a routerLink="/fulfillment/tasks" class="bg">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="sc"><div class="st">📋 Task Details</div><div class="fg">
+        <div class="fi"><label>Order ID <span class="rq">*</span></label><input class="ctrl" formControlName="orderId" type="number"/>
+          @if(f['orderId'].invalid&&f['orderId'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Line ID <span class="rq">*</span></label><input class="ctrl" formControlName="lineId" type="number"/></div>
+        <div class="fi"><label>Location ID <span class="rq">*</span></label><input class="ctrl" formControlName="locationId" type="number"/></div>
+        <div class="fi"><label>Task Type <span class="rq">*</span></label>
+          <select class="ctrl" formControlName="taskType"><option value="">Select</option><option>PICK</option><option>PACK</option><option>SHIP</option><option>RECEIVE</option></select></div>
+        <div class="fi"><label>Assigned To</label><input class="ctrl" formControlName="assignedTo" placeholder="Username"/></div>
+        <div class="fi"><label>Status</label>
+          <select class="ctrl" formControlName="status"><option>Pending</option><option>InProgress</option><option>Completed</option><option>Cancelled</option></select></div>
+      </div></div>
+      <div class="fa"><a routerLink="/fulfillment/tasks" class="bcl">Cancel</a>
+        <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{📋 Create}</button>
+      </div>
+    </form>
+  </div>

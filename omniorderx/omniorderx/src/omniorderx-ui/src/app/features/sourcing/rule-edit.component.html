@@ -1,0 +1,16 @@
+<div class="page" style="max-width:760px">
+    <div class="page-header"><div><h1 class="page-title">Edit Rule <span class="id-badge">#{{id}}</span></h1></div><a routerLink="/sourcing/rules" class="btn-ghost">← Back</a></div>
+    @if(loading()){<div class="cspin"><div class="spinner"></div></div>}@else{
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="scard"><div class="stitle">📋 Rule Details</div><div class="fgrid">
+          <div class="field"><label>Priority</label><input class="ctrl" formControlName="priority" type="number" min="1"/></div>
+          <div class="field"><label>Strategy</label><select class="ctrl" formControlName="strategy"><option>NEAREST</option><option>CHEAPEST</option><option>FASTEST</option><option>CUSTOM</option></select></div>
+          <div class="field"><label>Status</label><select class="ctrl" formControlName="status"><option>Active</option><option>Inactive</option><option>Disabled</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Criteria JSON</label><textarea class="ctrl" formControlName="criteriaJson" rows="3"></textarea></div>
+        </div></div>
+        <div class="fact"><a routerLink="/sourcing/rules" class="btn-cancel-l">Cancel</a>
+          <button type="submit" class="btn-sub" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{✓ Save}</button>
+        </div>
+      </form>
+    }
+  </div>

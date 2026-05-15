@@ -1,0 +1,19 @@
+<div class="page" style="max-width:720px">
+    <div class="ph"><div><h1 class="pt">Initiate Return</h1><p class="ps">Creates via POST /api/v1/returns/initiate</p></div><a routerLink="/returns" class="bg">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="sc"><div class="st">↩️ Return Details</div><div class="fg">
+        <div class="fi"><label>Order ID <span class="rq">*</span></label><input class="ctrl" formControlName="orderId" type="number"/>
+          @if(f['orderId'].invalid&&f['orderId'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Line ID <span class="rq">*</span></label><input class="ctrl" formControlName="lineId" type="number"/>
+          @if(f['lineId'].invalid&&f['lineId'].touched){<span class="er">Required</span>}</div>
+        <div class="fi"><label>Status</label>
+          <select class="ctrl" formControlName="status"><option>Initiated</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+        <div class="fi" style="grid-column:1/-1"><label>Reason <span class="rq">*</span></label>
+          <textarea class="ctrl" formControlName="reason" rows="2" placeholder="Describe the return reason…"></textarea>
+          @if(f['reason'].invalid&&f['reason'].touched){<span class="er">Required</span>}</div>
+      </div></div>
+      <div class="fa"><a routerLink="/returns" class="bcl">Cancel</a>
+        <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{↩️ Initiate Return}</button>
+      </div>
+    </form>
+  </div>

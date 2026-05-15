@@ -1,0 +1,16 @@
+<div class="page" style="max-width:720px">
+    <div class="ph"><div><h1 class="pt">Edit Event <span class="ib">#{{id}}</span></h1></div><a routerLink="/fulfillment/events" class="bg">← Back</a></div>
+    @if(loading()){<div class="cspin"><div class="spin"></div></div>}@else{
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="sc"><div class="st">⚡ Event Details</div><div class="fg">
+          <div class="fi"><label>Order ID</label><input class="ctrl" formControlName="orderId" type="number"/></div>
+          <div class="fi"><label>Event Type</label><select class="ctrl" formControlName="eventType"><option>PICKED</option><option>PACKED</option><option>SHIPPED</option><option>DELIVERED</option><option>RETURNED</option></select></div>
+          <div class="fi"><label>Event Time</label><input class="ctrl" formControlName="eventTime" type="datetime-local"/></div>
+          <div class="fi" style="grid-column:1/-1"><label>Notes</label><textarea class="ctrl" formControlName="notes" rows="2"></textarea></div>
+        </div></div>
+        <div class="fa"><a routerLink="/fulfillment/events" class="bcl">Cancel</a>
+          <button type="submit" class="bsb" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{✓ Save}</button>
+        </div>
+      </form>
+    }
+  </div>

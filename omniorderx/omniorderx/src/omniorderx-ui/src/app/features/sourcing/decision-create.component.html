@@ -1,0 +1,16 @@
+<div class="page" style="max-width:700px">
+    <div class="page-header"><div><h1 class="page-title">New Sourcing Decision</h1></div><a routerLink="/sourcing/decisions" class="btn-ghost">← Back</a></div>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="scard"><div class="stitle">🎯 Decision Details</div><div class="fgrid">
+        <div class="field"><label>Order ID <span class="req">*</span></label><input class="ctrl" formControlName="orderId" type="number"/>
+          @if(f['orderId'].invalid&&f['orderId'].touched){<span class="err">Required</span>}</div>
+        <div class="field"><label>Line ID <span class="req">*</span></label><input class="ctrl" formControlName="lineId" type="number"/>
+          @if(f['lineId'].invalid&&f['lineId'].touched){<span class="err">Required</span>}</div>
+        <div class="field"><label>Selected Location ID <span class="req">*</span></label><input class="ctrl" formControlName="selectedLocationId" type="number"/>
+          @if(f['selectedLocationId'].invalid&&f['selectedLocationId'].touched){<span class="err">Required</span>}</div>
+      </div></div>
+      <div class="fact"><a routerLink="/sourcing/decisions" class="btn-cancel-l">Cancel</a>
+        <button type="submit" class="btn-sub" [disabled]="saving()">@if(saving()){<span class="bsp"></span>}@else{🎯 Create}</button>
+      </div>
+    </form>
+  </div>

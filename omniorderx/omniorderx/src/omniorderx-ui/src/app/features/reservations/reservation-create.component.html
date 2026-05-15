@@ -1,0 +1,20 @@
+<div class="page">
+      <div class="page-header"><div><h1 class="page-title">New Reservation</h1><p class="page-sub">Reserve inventory against an order</p></div><a routerLink="/reservations" class="btn-ghost">← Back</a></div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="section-card">
+          <div class="section-title">🔒 Reservation Details</div>
+          <div class="form-grid">
+            <div class="field"><label>Order ID <span class="req">*</span></label><input class="ctrl" formControlName="orderId" type="number"/><span class="err" *ngIf="f['orderId'].invalid && f['orderId'].touched">Required</span></div>
+            <div class="field"><label>Line ID <span class="req">*</span></label><input class="ctrl" formControlName="lineId" type="number"/></div>
+            <div class="field"><label>SKU <span class="req">*</span></label><input class="ctrl" formControlName="sku" placeholder="SKU-001"/></div>
+            <div class="field"><label>Location ID <span class="req">*</span></label><input class="ctrl" formControlName="locationId" type="number"/></div>
+            <div class="field"><label>Quantity <span class="req">*</span></label><input class="ctrl" formControlName="quantity" type="number" min="1"/></div>
+            <div class="field"><label>Status</label><select class="ctrl" formControlName="status"><option>Active</option><option>Released</option><option>Expired</option></select></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a routerLink="/reservations" class="btn-cancel-link">Cancel</a>
+          <button type="submit" class="btn-submit" [disabled]="saving()">@if (saving()) { <span class="btn-spinner"></span> Saving… } @else { 🔒 Reserve }</button>
+        </div>
+      </form>
+    </div>

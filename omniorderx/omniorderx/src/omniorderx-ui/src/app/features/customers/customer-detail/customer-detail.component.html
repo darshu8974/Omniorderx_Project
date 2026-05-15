@@ -1,0 +1,13 @@
+@if (customer()) {
+      <app-page-header [title]="customer()!.email ?? 'Customer'" subtitle="Customer profile">
+        <a routerLink="/customers" class="btn btn-outline btn-sm">← Back</a>
+      </app-page-header>
+      <div class="card" style="max-width:480px">
+        <dl class="dl">
+          <dt>User ID</dt><dd>{{ customer()!.userId }}</dd>
+          <dt>Email</dt><dd>{{ customer()!.email }}</dd>
+          <dt>Phone</dt><dd>{{ customer()!.phone }}</dd>
+          <dt>Role</dt><dd>{{ customer()!.role }}</dd>
+        </dl>
+      </div>
+    }

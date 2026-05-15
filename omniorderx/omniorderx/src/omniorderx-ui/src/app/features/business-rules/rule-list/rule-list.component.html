@@ -1,0 +1,53 @@
+<app-page-header title="Business Rules" subtitle="Configurable OMS business rule definitions">
+      <button class="btn btn-primary" (click)="showForm.set(!showForm())">+ Add Rule</button>
+    </app-page-header>
+
+    @if (showForm()) {
+      <div class="card" style="max-width:560px;margin-bottom:20px">
+        <h3 style="margin-bottom:16px">New Business Rule</h3>
+        <div class="form-group"><label>Rule Name</label>
+          <input class="form-control" [(ngModel)]="form.name" placeholder="e.g. MaxItemsPerOrder" /></div>
+        <div class="form-group mt-4"><label>Config JSON</label>
+          <textarea class="form-control font-mono" [(ngModel)]="form.configJson" rows="4"
+            placeholder='{"maxItems": 50}'></textarea></div>
+        <div class="form-grid mt-4">
+          <div class="form-group"><label>Effective From</label>
+            <input class="form-control" [(ngModel)]="form.effectiveFrom" type="datetime-local" /></div>
+          <div class="form-group"><label>Effective To</label>
+            <input class="form-control" [(ngModel)]="form.effectiveTo" type="datetime-local" /></div>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <button class="btn btn-primary" (click)="save()">Save Rule</button>
+          <button class="btn btn-outline" (click)="showForm.set(false)">Cancel</button>
+        </div>
+      </div>
+    }
+
+    <div class="card">
+      @if (rules().length === 0) {
+        <app-empty-state icon="📋" title="No business rules" message="Add rules to configure OMS behaviour." />
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Config</th><th>Effective From</th><th>Effective To</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              @for (r of rules(); track r.ruleId) {
+                <tr>
+                  <td>{{ r.ruleId }}</td>
+                  <td style="font-weight:600">{{ r.name }}</td>
+                  <td><code style="font-size:.75rem;color:var(--text-muted);word-break:break-all">{{ r.configJson }}</code></td>
+                  <td>{{ r.effectiveFrom | date:'shortDate' }}</td>
+                  <td>{{ r.effectiveTo | date:'shortDate' }}</td>
+                  <td><app-status-badge [status]="r.status ?? 'Active'" /></td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" (click)="delete(r.ruleId!)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

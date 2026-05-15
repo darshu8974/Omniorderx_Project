@@ -1,0 +1,48 @@
+<div class="page">
+    <div class="ph">
+      <div><h1 class="pt">Shipment <span class="ib">#{{id}}</span></h1><p class="ps">Tracking timeline &amp; details</p></div>
+      <div class="ha">
+        <a [routerLink]="['/shipments',id,'edit']" class="bc">✎ Edit</a>
+        <a routerLink="/shipments" class="bg">← Back</a>
+      </div>
+    </div>
+    @if(loading()){<div class="cspin"><div class="spin"></div></div>}
+    @else if(shipment()){
+      <div class="sc">
+        <div class="st">📦 Shipment Info</div>
+        <div class="info-grid">
+          <div class="info-item"><span class="info-label">Order</span><span class="info-val">{{shipment()!.orderId}}</span></div>
+          <div class="info-item"><span class="info-label">Carrier</span><span class="info-val">{{shipment()!.carrier}}</span></div>
+          <div class="info-item"><span class="info-label">Tracking #</span><span class="info-val mono">{{shipment()!.trackingNumber}}</span></div>
+          <div class="info-item"><span class="info-label">Status</span><span [class]="chip(shipment()!.status)" style="width:fit-content">{{shipment()!.status}}</span></div>
+          <div class="info-item"><span class="info-label">Shipped Date</span><span class="info-val">{{shipment()!.shippedDate|date:'dd MMM yyyy'}}</span></div>
+          <div class="info-item"><span class="info-label">Delivered Date</span><span class="info-val">{{shipment()!.deliveredDate ? (shipment()!.deliveredDate|date:'dd MMM yyyy') : '—'}}</span></div>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="st">📍 Tracking Timeline</div>
+        @if(events().length===0){<p class="tl-empty">No tracking events yet. Add one below.</p>}
+        @else{
+          <div class="timeline">
+            @for(e of events(); track e.trackId; let i = $index){
+              <div class="tl-item">
+                <div class="tl-dot" [class.active]="i===0"></div>
+                <div class="tl-type">{{e.eventType}}</div>
+                <div class="tl-meta">📍 {{e.location}} · {{e.eventTime|date:'dd MMM yyyy, HH:mm'}}</div>
+                @if(e.remarks){<div class="tl-remarks">"{{e.remarks}}"</div>}
+              </div>
+            }
+          </div>
+        }
+        <div class="add-row">
+          <div class="fi"><label>Event Type <span class="rq">*</span></label>
+            <select class="ctrl" [formControl]="evType"><option value="">Select</option><option>Pick Up</option><option>In Transit</option><option>Out of Delivery</option><option>Delivered</option></select></div>
+          <div class="fi"><label>Location <span class="rq">*</span></label><input class="ctrl" [formControl]="evLoc" placeholder="e.g. Mumbai Hub"/></div>
+          <div class="fi"><label>Remarks</label><input class="ctrl" [formControl]="evRem" placeholder="Optional note"/></div>
+          <button class="add-btn" (click)="addEvent()" [disabled]="adding()||!evType.value||!evLoc.value">
+            {{adding()?'Adding…':'+ Add Event'}}
+          </button>
+        </div>
+      </div>
+    }
+  </div>

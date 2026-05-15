@@ -1,0 +1,19 @@
+<div class="page">
+      <div class="page-header"><div><h1 class="page-title">Record Payment</h1><p class="page-sub">Add a payment reference to an order</p></div><a routerLink="/payments" class="btn-ghost">← Back</a></div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="section-card">
+          <div class="section-title">💳 Payment Details</div>
+          <div class="form-grid">
+            <div class="field"><label>Order ID <span class="req">*</span></label><input class="ctrl" formControlName="orderId" type="number"/><span class="err" *ngIf="f['orderId'].invalid && f['orderId'].touched">Required</span></div>
+            <div class="field"><label>Amount (₹) <span class="req">*</span></label><input class="ctrl" formControlName="amount" type="number" min="0" step="0.01"/></div>
+            <div class="field"><label>Mode <span class="req">*</span></label><select class="ctrl" formControlName="mode"><option value="">Select</option><option>Card</option><option>UPI</option><option>NetBanking</option><option>COD</option><option>Wallet</option></select></div>
+            <div class="field"><label>Auth Code</label><input class="ctrl" formControlName="authCode" placeholder="Optional"/></div>
+            <div class="field"><label>Status</label><select class="ctrl" formControlName="status"><option>Pending</option><option>Paid</option><option>Failed</option><option>Refunded</option></select></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a routerLink="/payments" class="btn-cancel-link">Cancel</a>
+          <button type="submit" class="btn-submit" [disabled]="saving()">@if (saving()) { <span class="btn-spinner"></span> } @else { 💳 Record Payment }</button>
+        </div>
+      </form>
+    </div>

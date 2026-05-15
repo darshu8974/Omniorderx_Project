@@ -1,0 +1,28 @@
+<app-page-header title="Customers" subtitle="Manage customer profiles">
+      <input class="form-control" style="width:200px" [(ngModel)]="search" placeholder="Search email…" />
+    </app-page-header>
+    <div class="card">
+      @if (filtered().length === 0) {
+        <app-empty-state icon="👤" title="No customers" message="No customer records found." />
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (c of filtered(); track c.userId) {
+                <tr>
+                  <td>{{ c.userId }}</td>
+                  <td>{{ c.email }}</td>
+                  <td>{{ c.phone }}</td>
+                  <td><app-status-badge [status]="c.role ?? 'Customer'" /></td>
+                  <td>
+                    <a [routerLink]="['/customers', c.userId]" class="btn btn-outline btn-sm">View</a>
+                    <button class="btn btn-danger btn-sm" style="margin-left:6px" (click)="delete(c.userId!)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>

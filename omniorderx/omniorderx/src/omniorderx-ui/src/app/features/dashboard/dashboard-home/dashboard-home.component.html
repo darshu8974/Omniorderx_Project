@@ -1,0 +1,90 @@
+<div class="dashboard">
+
+      
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title">Dashboard</h1>
+          <p class="dash-subtitle">Welcome back, <strong>{{ username }}</strong> — here's your OMS overview</p>
+        </div>
+        <div class="dash-date">
+          <span class="date-icon">📅</span>
+          {{ today | date:'fullDate' }}
+        </div>
+      </div>
+
+      
+      <div class="kpi-grid">
+        @for (card of kpis(); track card.label) {
+          <a [routerLink]="card.link" class="kpi-card" [style.--accent]="card.color">
+            <div class="kpi-icon-wrap" [style.background]="card.gradient">
+              <span class="kpi-icon">{{ card.icon }}</span>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-value">
+                @if (loading()) {
+                  <div class="kpi-skeleton"></div>
+                } @else {
+                  {{ card.value }}{{ card.suffix ?? '' }}
+                }
+              </div>
+              <div class="kpi-label">{{ card.label }}</div>
+            </div>
+            <div class="kpi-arrow">→</div>
+          </a>
+        }
+      </div>
+
+      
+      <div class="section-header mt-32">
+        <h2>Recent Orders</h2>
+        <a routerLink="/orders" class="view-all-link">View all orders →</a>
+      </div>
+
+      <div class="table-card">
+        @if (loading()) {
+          <div class="table-loading">
+            <div class="spinner"></div>
+            <span>Loading orders…</span>
+          </div>
+        } @else if (recentOrders().length === 0) {
+          <div class="table-empty">
+            <span class="empty-icon">📦</span>
+            <h3>No orders yet</h3>
+            <p>Create your first order to see it here.</p>
+            <a routerLink="/orders/new" class="action-btn">+ Create Order</a>
+          </div>
+        } @else {
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Channel</th>
+                  <th>Fulfillment</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (o of recentOrders(); track o.orderId) {
+                  <tr>
+                    <td>
+                      <a [routerLink]="['/orders', o.orderId]" class="order-id-link">#{{ o.orderId }}</a>
+                    </td>
+                    <td class="text-muted">{{ o.customerId }}</td>
+                    <td>
+                      <span class="channel-chip">{{ o.channel }}</span>
+                    </td>
+                    <td class="text-muted">{{ o.fulfillmentType }}</td>
+                    <td><span class="status-pill" [attr.data-status]="o.paymentStatus?.toLowerCase()">{{ o.paymentStatus }}</span></td>
+                    <td><span class="status-pill" [attr.data-status]="o.status?.toLowerCase()">{{ o.status }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+
+    </div>

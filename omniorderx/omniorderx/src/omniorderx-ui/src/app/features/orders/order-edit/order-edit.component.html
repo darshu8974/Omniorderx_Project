@@ -1,0 +1,66 @@
+<div class="page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Edit Order <span class="id-badge">#{{ orderId }}</span></h1>
+          <p class="page-sub">Update order header information</p>
+        </div>
+        <a [routerLink]="['/orders', orderId]" class="btn-ghost">← Back to Order</a>
+      </div>
+
+      @if (loading()) {
+        <div class="center-spin"><div class="spinner"></div></div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()">
+          <div class="section-card">
+            <div class="section-title"><span>📦</span> Order Header</div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Customer ID <span class="req">*</span></label>
+                <input class="ctrl" formControlName="customerId" type="number" />
+                @if (f['customerId'].invalid && f['customerId'].touched) {
+                  <span class="err">Required</span>
+                }
+              </div>
+
+              <div class="field">
+                <label>Channel <span class="req">*</span></label>
+                <select class="ctrl" formControlName="channel">
+                  <option>Web</option><option>App</option><option>Store</option><option>Marketplace</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Fulfillment Type <span class="req">*</span></label>
+                <select class="ctrl" formControlName="fulfillmentType">
+                  <option>Ship</option><option>HomeDelivery</option><option>StorePickup</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Order Status</label>
+                <select class="ctrl" formControlName="status">
+                  <option>Created</option><option>Confirmed</option>
+                  <option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Payment Status</label>
+                <select class="ctrl" formControlName="paymentStatus">
+                  <option>Pending</option><option>Paid</option><option>Failed</option><option>Refunded</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <a [routerLink]="['/orders', orderId]" class="btn-cancel">Cancel</a>
+            <button type="submit" class="btn-submit" [disabled]="saving() || form.invalid">
+              @if (saving()) { <span class="btn-spinner"></span> Saving… }
+              @else           { ✓ Save Changes }
+            </button>
+          </div>
+        </form>
+      }
+    </div>
