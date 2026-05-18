@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph FE["🅰️ ANGULAR 17 &nbsp; (localhost:4200)"]
+        C[Component<br/>HTML + TS]
+        S[Service<br/>HttpClient]
+        I1[jwtInterceptor<br/>adds Bearer token]
+        I2[errorInterceptor<br/>handles 401/403]
+        C -->|"calls .method()"| S
+        S -->|"HTTP request"| I1
+        I1 --> I2
+    end
+
+    subgraph BE["☕ SPRING BOOT &nbsp; (localhost:8081)"]
+        CORS[CORS Filter]
+        JF[JwtFilter<br/>validates token]
+        SC[SecurityContext]
+        CT[Controller<br/>&#64;RestController]
+        SV[Service<br/>&#64;Service<br/>business logic]
+        RP[Repository<br/>JpaRepository]
+        H[(Hibernate<br/>+ MySQL)]
+        CORS --> JF --> SC --> CT --> SV --> RP --> H
+
+        AOP[LoggingAspect<br/>&#64;Aspect]
+        GEH[GlobalExceptionHandler<br/>&#64;RestControllerAdvice]
+    end
+
+    I2 ==>|"JSON over HTTPS"| CORS
+    H -.->|"results"| RP -.-> SV -.-> CT
+    CT ==>|"JSON response"| I2
+
+    classDef ng fill:#dd0031,stroke:#fff,color:#fff,stroke-width:2px
+    classDef sb fill:#6db33f,stroke:#fff,color:#fff,stroke-width:2px
+    classDef ic fill:#fff3cd,stroke:#ffa500,color:#333,stroke-width:2px
+    classDef db fill:#00758f,stroke:#fff,color:#fff,stroke-width:2px
+    classDef cross fill:#9b59b6,stroke:#fff,color:#fff,stroke-width:2px
+    class C,S ng
+    class CT,SV,RP,CORS,JF,SC sb
+    class I1,I2 ic
+    class H db
+    class AOP,GEH cross

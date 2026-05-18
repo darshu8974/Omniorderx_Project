@@ -59,7 +59,7 @@
                     <td class="dim">{{ o.orderDate | date:'dd MMM yyyy' }}</td>
                     <td><span class="status-pill" [attr.data-s]="o.paymentStatus?.toLowerCase()">{{ o.paymentStatus }}</span></td>
                     <td><span class="status-pill" [attr.data-s]="o.status?.toLowerCase()">{{ o.status }}</span></td>
-                    <td class="amount"> @if (o.totalAmount == null) { — } @else { ₹{{ o.totalAmount | number:'1.2-2' }} }</td>
+                    <td class="amount"> @if (o.totalAmount == null) { 👁 } @else { ₹{{ o.totalAmount | number:'1.2-2' }} }</td>
                     <td (click)="$event.stopPropagation()">
                       <div class="row-actions">
                         <a [routerLink]="['/orders', o.orderId]" class="action-btn view">View</a>

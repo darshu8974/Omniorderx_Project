@@ -1,0 +1,41 @@
+flowchart LR
+    User((👤 User<br/>Browser))
+
+    subgraph FE[" 🅰️ Angular 17 Frontend "]
+        direction TB
+        Auth[Auth Page]
+        Dash[Dashboard]
+        Feat[16 Feature<br/>Modules]
+        Guards[Route Guards<br/>auth + role]
+        Inter[HTTP Interceptors<br/>jwt + error]
+    end
+
+    subgraph BE[" ☕ Spring Boot 3.2.5 Backend "]
+        direction TB
+        Sec[Security Layer<br/>JwtFilter]
+        Ctrl[19 REST Controllers]
+        Svc[17 Services<br/>Business Logic]
+        Repo[21 Repositories<br/>JpaRepository]
+        Aspect[LoggingAspect<br/>AOP]
+        GEH[GlobalExceptionHandler]
+    end
+
+    DB[(🗄️ MySQL<br/>omni schema)]
+    LS[💾 localStorage<br/>omni_token]
+
+    User -->|"http://localhost:4200"| FE
+    FE -.->|"stores token"| LS
+    LS -.->|"reads token"| FE
+    FE ==>|"REST + JWT"| BE
+    BE ==>|"JPA/Hibernate"| DB
+
+    classDef ngTheme fill:#dd0031,stroke:#fff,color:#fff,stroke-width:2px
+    classDef sbTheme fill:#6db33f,stroke:#fff,color:#fff,stroke-width:2px
+    classDef dbTheme fill:#00758f,stroke:#fff,color:#fff,stroke-width:2px
+    classDef storeTheme fill:#fdd835,stroke:#333,color:#333,stroke-width:2px
+    classDef userTheme fill:#6366f1,stroke:#fff,color:#fff,stroke-width:2px
+    class Auth,Dash,Feat,Guards,Inter ngTheme
+    class Sec,Ctrl,Svc,Repo,Aspect,GEH sbTheme
+    class DB dbTheme
+    class LS storeTheme
+    class User userTheme

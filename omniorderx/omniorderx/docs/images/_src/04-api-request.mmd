@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant C as 🅰️ Component
+    participant I as jwtInterceptor
+    participant SP as ☕ JwtFilter
+    participant SC as SecurityContext
+    participant CT as Controller
+    participant DB as 🗄️ MySQL
+
+    C->>I: HttpClient.get('/api/v1/orders')
+    I->>I: read localStorage.omni_token
+    I->>SP: Authorization: Bearer eyJ...
+    SP->>SP: JwtUtil.validateToken()
+    SP->>SP: extractUsername()
+    SP->>DB: findByUsername()
+    DB-->>SP: User entity
+    SP->>SC: setAuthentication(ROLE_ADMIN)
+    SP->>CT: continue filter chain
+    CT->>DB: orderRepo.findAll()
+    DB-->>CT: List<OrderHeader>
+    CT-->>I: ResponseEntity.ok(...)
+    I-->>C: Observable<Order[]>

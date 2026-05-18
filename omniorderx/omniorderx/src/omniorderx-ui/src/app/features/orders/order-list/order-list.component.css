@@ -50,6 +50,8 @@
     td { padding: 13px 16px; color: #cbd5e1; }
     .dim { color: var(--text-dim); }
     .amount { font-weight: 700; font-family: monospace; color: var(--text); }
+    .amount .dash-empty { padding-left: 30px; }
+
 
     .order-id { color: #818cf8; font-weight: 700; }
 

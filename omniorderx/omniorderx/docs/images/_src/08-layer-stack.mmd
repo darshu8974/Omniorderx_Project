@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph FRONTEND["🅰️  ANGULAR FRONTEND"]
+        direction TB
+        UI[Component HTML]
+        TS[Component TS]
+        Sig[Signals + Reactive Forms]
+        SVC[Service]
+        UI <--> TS
+        TS <--> Sig
+        TS --> SVC
+    end
+
+    subgraph BACKEND["☕  SPRING BOOT BACKEND"]
+        direction TB
+        CC[Controller<br/>&#64;RestController]
+        SS[Service<br/>&#64;Service]
+        RR[Repository<br/>extends JpaRepository]
+        EE[Entity<br/>&#64;Entity]
+        CC --> SS --> RR --> EE
+    end
+
+    subgraph DATABASE["🗄️  MYSQL"]
+        T1[(order_header)]
+        T2[(order_line)]
+        T3[(users)]
+        T4[(...)]
+    end
+
+    SVC ==>|"HTTP + JWT"| CC
+    EE ==>|"Hibernate"| T1
+    EE ==> T2
+    EE ==> T3
+    EE ==> T4
+
+    classDef fe fill:#dd0031,stroke:#fff,color:#fff,stroke-width:2px
+    classDef be fill:#6db33f,stroke:#fff,color:#fff,stroke-width:2px
+    classDef db fill:#00758f,stroke:#fff,color:#fff,stroke-width:2px
+    class UI,TS,Sig,SVC fe
+    class CC,SS,RR,EE be
+    class T1,T2,T3,T4 db

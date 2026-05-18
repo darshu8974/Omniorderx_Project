@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    actor U as 👤 User
+    participant A as 🅰️ AuthPageComponent
+    participant O as 🅰️ OrderCreateComponent
+    participant Svc as OrdersService
+    participant I as jwtInterceptor
+    participant JF as ☕ JwtFilter
+    participant Ctrl as OrderController
+    participant Biz as OrderService
+    participant R as OrderHeaderRepo
+    participant DB as 🗄️ MySQL
+
+    rect rgb(255, 235, 235)
+    Note over U,DB: 🔐 STAGE 1 — Login
+    U->>A: Enter credentials
+    A->>Ctrl: POST /auth/login
+    Note right of Ctrl: SecurityConfig: permitAll
+    Ctrl->>DB: findByUsername()
+    Ctrl->>Ctrl: BCrypt.matches() ✅
+    Ctrl->>Ctrl: JwtUtil.generateToken()
+    Ctrl-->>A: { token: eyJ... }
+    A->>A: localStorage.setItem('omni_token')
+    A->>A: navigate('/dashboard')
+    end
+
+    rect rgb(235, 245, 255)
+    Note over U,DB: 📝 STAGE 2 — Create an order
+    U->>O: Fill form, click Create
+    O->>Svc: create(orderPayload)
+    Svc->>I: HTTP POST /api/v1/orders/capture
+    I->>I: Attach Bearer token
+    I->>JF: send to backend
+    JF->>JF: Validate JWT ✅
+    JF->>JF: SecurityContext.set(user)
+    JF->>Ctrl: forward request
+    Ctrl->>Biz: createOrder(order)
+    Biz->>Biz: set orderDate, status, line totals
+    Biz->>R: save(order)
+    R->>DB: INSERT order_header / lines / addresses
+    DB-->>R: saved entity
+    R-->>Biz: OrderHeaderModel
+    Biz->>Biz: NotificationService.create(...)
+    Biz-->>Ctrl: saved order
+    Ctrl-->>I: ResponseEntity.ok(json)
+    I-->>Svc: Observable<Order>
+    Svc-->>O: subscribe.next(order)
+    O->>O: toast.success() + redirect
+    end

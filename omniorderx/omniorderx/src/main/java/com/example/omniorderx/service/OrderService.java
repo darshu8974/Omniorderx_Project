@@ -64,13 +64,12 @@ public class OrderService {
         notification.setStatus("Unread");
         notification.setCreatedDate(LocalDateTime.now());
         notification.setMessage(String.format(
-            "New order #%d has been created for customer #%d via %s channel. Status: %s | Payment: %s | Total: $%.2f",
+            "New order #%d has been created for customer #%d via %s channel. Status: %s | Payment: %s",
             saved.getOrderId(),
             saved.getCustomerId() != null ? saved.getCustomerId() : 0L,
             saved.getChannel() != null ? saved.getChannel() : "N/A",
             saved.getStatus(),
-            saved.getPaymentStatus(),
-            saved.getTotalAmount() != null ? saved.getTotalAmount() : 0.0
+            saved.getPaymentStatus()
         ));
         notificationService.create(notification);
 

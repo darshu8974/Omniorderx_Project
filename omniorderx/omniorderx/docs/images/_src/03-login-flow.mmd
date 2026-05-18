@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor U as 👤 User
+    participant A as 🅰️ AuthPageComponent
+    participant AS as AuthService
+    participant SP as ☕ Spring Boot
+    participant DB as 🗄️ MySQL
+    participant LS as 💾 localStorage
+
+    U->>A: Enter username + password
+    A->>AS: login(user, pass)
+    AS->>SP: POST /auth/login
+    Note over SP: SecurityConfig: /auth/** permitAll
+    SP->>SP: AuthenticationManager.authenticate()
+    SP->>DB: findByUsername()
+    DB-->>SP: User entity (with BCrypt hash)
+    SP->>SP: BCryptPasswordEncoder.matches()
+    SP->>SP: JwtUtil.generateToken(user, role)
+    SP-->>AS: { message, token: "eyJ..." }
+    AS->>LS: setItem('omni_token', token)
+    AS-->>A: Observable<AuthResponse>
+    A->>A: router.navigate('/dashboard')
+    Note over A: authGuard sees token → ✅ allow

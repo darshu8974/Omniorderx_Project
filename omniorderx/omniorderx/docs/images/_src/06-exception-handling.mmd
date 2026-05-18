@@ -1,0 +1,37 @@
+flowchart LR
+    EX[💥 Exception<br/>thrown in service] --> GEH{GlobalExceptionHandler<br/>&#64;RestControllerAdvice}
+
+    GEH -->|MethodArgumentNotValid| E400[🟡 400 Bad Request<br/>with field errors]
+    GEH -->|BadCredentials| E401[🔴 401 Unauthorized<br/>Invalid credentials]
+    GEH -->|EmptyResult| E404[🟠 404 Not Found<br/>Resource missing]
+    GEH -->|DataIntegrity| E409a[🟣 409 Conflict<br/>Constraint violation]
+    GEH -->|IllegalState| E409b[🟣 409 Conflict<br/>Invalid state]
+    GEH -->|RuntimeException| E409c[🟣 409 Conflict<br/>Business rule]
+    GEH -->|NullPointer| E500a[⚫ 500<br/>Unexpected]
+    GEH -->|Exception fallback| E500b[⚫ 500<br/>Unknown error]
+
+    E400 --> R[📤 JSON Response<br/>timestamp, status,<br/>error, message]
+    E401 --> R
+    E404 --> R
+    E409a --> R
+    E409b --> R
+    E409c --> R
+    E500a --> R
+    E500b --> R
+
+    R --> FE[🅰️ Frontend<br/>errorInterceptor<br/>shows toast]
+
+    classDef warn fill:#ffc107,stroke:#333,color:#333,stroke-width:2px
+    classDef bad fill:#dc3545,stroke:#fff,color:#fff,stroke-width:2px
+    classDef notfound fill:#fd7e14,stroke:#fff,color:#fff,stroke-width:2px
+    classDef conflict fill:#9b59b6,stroke:#fff,color:#fff,stroke-width:2px
+    classDef server fill:#212529,stroke:#fff,color:#fff,stroke-width:2px
+    classDef start fill:#e74c3c,stroke:#fff,color:#fff,stroke-width:2px
+    classDef end1 fill:#28a745,stroke:#fff,color:#fff,stroke-width:2px
+    class EX start
+    class E400 warn
+    class E401 bad
+    class E404 notfound
+    class E409a,E409b,E409c conflict
+    class E500a,E500b server
+    class R,FE end1

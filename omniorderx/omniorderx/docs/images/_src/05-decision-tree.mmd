@@ -1,0 +1,19 @@
+flowchart TD
+    R[📨 Incoming request] --> Q1{Is path /auth/**?}
+    Q1 -->|Yes| OK1[✅ Permit, skip JwtFilter]
+    Q1 -->|No| Q2{Has Authorization header?}
+    Q2 -->|No| F1[❌ 401 Unauthorized]
+    Q2 -->|Yes| Q3{Token valid &<br/>not expired?}
+    Q3 -->|No| F2[❌ 401<br/>errorInterceptor logs out]
+    Q3 -->|Yes| Q4{User exists in DB?}
+    Q4 -->|No| F3[❌ 401]
+    Q4 -->|Yes| Q5{Has required role?}
+    Q5 -->|No| F4[❌ 403 Forbidden]
+    Q5 -->|Yes| OK2[✅ Controller runs<br/>Returns JSON]
+
+    classDef ok fill:#28a745,stroke:#fff,color:#fff,stroke-width:2px
+    classDef bad fill:#dc3545,stroke:#fff,color:#fff,stroke-width:2px
+    classDef q fill:#ffc107,stroke:#333,color:#333,stroke-width:2px
+    class OK1,OK2 ok
+    class F1,F2,F3,F4 bad
+    class Q1,Q2,Q3,Q4,Q5 q
